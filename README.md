@@ -88,10 +88,9 @@ Portfolio/
 
 - Responsive design
 - Dark/Light/Auto theme toggle
-- Animated statistics counters
-- Project filtering and search
+- Project gallery with screenshots (edit the `Projects` section in `index.html`)
 - Working contact form with EmailJS
-- Smooth scroll animations
+- Smooth scrolling between sections
 - Mobile-friendly navigation
 
 ## 📝 License
