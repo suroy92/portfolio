@@ -10,340 +10,277 @@
         content="Supratik Roy — Tech Lead & Full-Stack Developer. Building scalable products with React, Node, AWS." />
     <meta property="og:title" content="Supratik Roy | Portfolio" />
     <meta property="og:description" content="Tech Lead & Full-Stack Developer." />
-    <meta property="og:image" content="https://orchestra.is-a.dev/assets/images/profile.png" />
-    <meta property="og:image:alt" content="Portrait of Supratik Roy" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="icon" href="assets/images/portfolio_logo_2.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://orchestra.is-a.dev/" />
+    <meta property="og:image" content="https://orchestra.is-a.dev/assets/images/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="I lead the teams behind hospital, banking and insurance software. Supratik Roy, tech lead, Kolkata" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://orchestra.is-a.dev/" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml" />
 
-    <!-- Font -->
+    <!-- Set the theme before the page is drawn, so it never flashes the wrong one -->
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem("theme"); } catch (e) { }
+            document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- Icons -->
-    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
-
     <!-- EmailJS for contact form -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <link rel="stylesheet" href="assets/styles/style.css" />
 </head>
 
 <body>
-    <a href="#projects" class="skip-link">Skip to content</a>
+    <a href="#main" class="skip-link">Skip to content</a>
 
-    <!-- Theme Toggle -->
-    <button class="theme-toggle-fixed" id="themeToggle" role="switch" aria-checked="false" aria-label="Theme toggle"
-        data-tooltip="Switch to light mode">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" id="themeIcon">
-            <path
-                d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z" />
-        </svg>
-    </button>
-
-    <!-- Navbar -->
-    <nav>
-        <a href="#home" class="nav-logo" aria-label="Supratik Roy, home">
-            <img src="assets/images/portfolio_logo_2.png" alt="" width="56" height="56" />
-        </a>
-        <ul id="navMenu">
-            <li><a href="#projects" class="nav-link">Projects</a></li>
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#skills" class="nav-link">Skills</a></li>
-            <li><a href="#experience" class="nav-link">Career</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-        <div class="nav-social">
-            <a class="icon-btn" href="mailto:supratik1992@gmail.com" aria-label="Email">
-                <iconify-icon icon="mdi:email-outline"></iconify-icon>
+    <header class="site-header">
+        <div class="wrap">
+            <a href="#" class="brand">
+                <img src="assets/images/logo.svg" alt="" width="40" height="40" />
+                <span>Supratik Roy</span>
             </a>
-            <a class="icon-btn" href="https://www.linkedin.com/in/supratikroy/" target="_blank"
-                rel="noopener noreferrer" aria-label="LinkedIn">
-                <iconify-icon icon="mdi:linkedin"></iconify-icon>
-            </a>
-            <a class="icon-btn" href="https://github.com/suroy92" target="_blank" rel="noopener noreferrer"
-                aria-label="GitHub">
-                <iconify-icon icon="mdi:github"></iconify-icon>
-            </a>
+            <nav aria-label="Main">
+                <a href="#work" class="nav-link">Work</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+                </svg>
+            </button>
         </div>
-        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu" aria-expanded="false"
-            aria-controls="navMenu">
-            <iconify-icon icon="mdi:menu"></iconify-icon>
-        </button>
-    </nav>
+    </header>
 
-    <!-- Hero -->
-    <section class="hero" id="home">
-        <img class="hero-portrait" src="assets/images/work/portrait.webp" alt="Portrait of Supratik Roy" width="972"
-            height="972" fetchpriority="high" />
-        <div class="hero-inner">
-            <h1 class="hero-name">Supratik <span>Roy</span></h1>
-            <p class="hero-intro">Tech lead at CBNITS India in Kolkata. I lead engineering teams and build software for
-                healthcare, banking and insurance.</p>
-            <div class="hero-actions">
-                <a href="#projects" class="action action-main">See my work</a>
-                <a href="assets/docs/Supratik_Roy_Tech_Lead_Resume.pdf" class="action" download>Download resume</a>
+    <main id="main" tabindex="-1">
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-text">
+                    <h1>I lead the teams behind hospital, banking and insurance software.</h1>
+                    <div>
+                        <p>Supratik Roy, tech lead at CBNITS India in Kolkata. I design the services, review the code
+                            and mentor the engineers.</p>
+                        <div class="actions">
+                            <a href="#work" class="btn btn-main">See client work<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" /></svg></a>
+                            <a href="assets/docs/Supratik_Roy_Tech_Lead_Resume.pdf" class="btn btn-outline" download>Resume (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+                <img class="hero-portrait" src="assets/images/work/portrait.webp" width="972" height="972"
+                    fetchpriority="high" alt="Black and white portrait of Supratik Roy in glasses and a dark suit" />
             </div>
-        </div>
-    </section>
+        </section>
 
-    <div class="container">
-        <!-- Projects -->
+        <div class="wrap">
+        <section id="work">
+            <h2>Client work</h2>
+            <article class="case-main">
+                <div>
+                    <h3>Hospital management system</h3>
+                    <p>Backend services for patient registration, billing and clinical data, with real-time analytics on
+                        top. I designed more than 12 of its microservices and led the team that built them. New versions
+                        went out without downtime.</p>
+                    <p class="tech">Java, Spring Boot, Camunda, Spark, AWS, Kubernetes</p>
+                </div>
+                <dl class="case-figures">
+                    <div>
+                        <dt>availability</dt>
+                        <dd>99.99%</dd>
+                    </div>
+                    <div>
+                        <dt>records handled a day</dt>
+                        <dd>1 million</dd>
+                    </div>
+                </dl>
+            </article>
+            <div class="case-pair">
+                <article>
+                    <h3>Banking app</h3>
+                    <p>Web and mobile screens for sign-in, account management and transactions, plus work on the backend
+                        behind them.</p>
+                    <p class="tech">React, React Native, NestJS, Azure, Kubernetes</p>
+                </article>
+                <article>
+                    <h3>Insurance portal</h3>
+                    <p>I led the design and the build: Spring Boot services on AWS with an Angular front end.</p>
+                    <p class="tech">Spring Boot, Angular, AWS, MySQL</p>
+                </article>
+            </div>
+            <h3 class="results-title">Across all CBNITS projects</h3>
+            <ul class="results">
+                <li><strong>40%</strong>lower system latency through refactoring</li>
+                <li><strong>3 times</strong>as many deployments after moving a monolith to microservices</li>
+                <li><strong>About 30%</strong>faster incident recovery with service targets, dashboards and runbooks</li>
+                <li><strong>100,000+</strong>people using the cloud applications I delivered</li>
+            </ul>
+        </section>
+
+        <section id="career">
+            <h2>Career and education</h2>
+            <!-- Each bar starts --from years after 2014 and lasts --years. The scale is 13 years: see .bar in style.css -->
+            <ol class="timeline">
+                <li>
+                    <div><strong>Developer, senior developer, then tech lead</strong><span class="muted">CBNITS India, 2019 to now, tech lead since late 2020</span></div>
+                    <div class="bar" aria-hidden="true"><span style="--from: 5; --years: 1.9"></span><span class="lead" style="--from: 6.9; --years: 6.1"></span></div>
+                </li>
+                <li>
+                    <div><strong>MBA in systems and IT management</strong><span class="muted">Jadavpur University, 2020 to 2023</span></div>
+                    <div class="bar" aria-hidden="true"><span style="--from: 6; --years: 3"></span></div>
+                </li>
+                <li>
+                    <div><strong>Software developer</strong><span class="muted">Qlikchain, 2017 to 2019</span></div>
+                    <div class="bar" aria-hidden="true"><span style="--from: 3; --years: 2"></span></div>
+                </li>
+                <li>
+                    <div><strong>B.Tech in computer science</strong><span class="muted">Calcutta University, 2014 to 2017</span></div>
+                    <div class="bar" aria-hidden="true"><span style="--from: 0; --years: 3"></span></div>
+                </li>
+            </ol>
+            <div class="timeline-scale muted" aria-hidden="true"><span>2014</span><span>Now</span></div>
+        </section>
+
         <section id="projects">
-            <h2>Projects</h2>
-
-            <article class="work work-full">
-                <a class="work-shot" href="https://dg-showcase.netlify.app/" target="_blank" rel="noopener noreferrer" tabindex="-1">
-                    <img src="assets/images/work/dg-bespoke.webp"
+            <h2>Projects you can open</h2>
+            <div class="projects">
+                <article class="project">
+                    <img class="shot-dg-bespoke" src="assets/images/work/dg-bespoke.webp"
                         srcset="assets/images/work/dg-bespoke-800.webp 800w, assets/images/work/dg-bespoke.webp 1800w"
-                        sizes="(max-width: 1400px) 92vw, 1280px" width="1800" height="863" loading="lazy"
-                        alt="DG Bespoke collection page with filter buttons and photos of a grey suit" />
-                </a>
-                <div class="work-text">
+                        sizes="(max-width: 800px) 145vw, 680px" width="1800" height="863" loading="lazy"
+                        alt="DG Bespoke gallery with a photo of a grey suit" />
                     <h3>DG Bespoke Menswear</h3>
                     <p>Website for a bespoke menswear brand in Kolkata, with a filterable gallery of suits, blazers and ethnic wear.</p>
-                    <p class="work-tech">HTML, CSS, Alpine.js, GLightbox</p>
-                    <a class="work-link" href="https://dg-showcase.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit the site: DG Bespoke Menswear">Visit the site</a>
-                </div>
-            </article>
-
-            <article class="work work-close">
-                <a class="work-shot" href="https://rankit-app.netlify.app/" target="_blank" rel="noopener noreferrer" tabindex="-1">
-                    <img src="assets/images/work/rankit.webp"
+                    <p class="tech">HTML, CSS, Alpine.js, GLightbox</p>
+                    <a class="link-out" href="https://dg-showcase.netlify.app/" target="_blank" rel="noopener noreferrer">Visit DG Bespoke<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10" /></svg></a>
+                </article>
+                <article class="project">
+                    <img class="shot-rankit" src="assets/images/work/rankit.webp"
                         srcset="assets/images/work/rankit-800.webp 800w, assets/images/work/rankit.webp 1520w"
-                        sizes="(max-width: 800px) 92vw, 640px" width="1520" height="1190" loading="lazy"
-                        alt="RankIt result ranking programming languages, with TypeScript in the S tier" />
-                </a>
-                <div class="work-text">
+                        sizes="(max-width: 800px) 92vw, 440px" width="1520" height="1190" loading="lazy"
+                        alt="RankIt result ranking programming languages, with TypeScript first" />
                     <h3>RankIt</h3>
-                    <p>Compare any list two items at a time and get an ELO-scored ranking from S to D. It runs in the browser and needs no account.</p>
-                    <p class="work-tech">Next.js, TypeScript, Tailwind CSS</p>
-                    <a class="work-link" href="https://rankit-app.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Try RankIt: RankIt">Try RankIt</a>
-                </div>
-            </article>
-
-            <article class="work work-side">
-                <a class="work-shot" href="https://subwatch-app.vercel.app" target="_blank" rel="noopener noreferrer" tabindex="-1">
-                    <img src="assets/images/work/subwatch.webp"
+                    <p>Compare any list two items at a time and get an ELO-scored ranking from S to D. No account needed.</p>
+                    <p class="tech">Next.js, TypeScript, Tailwind CSS</p>
+                    <a class="link-out" href="https://rankit-app.netlify.app/" target="_blank" rel="noopener noreferrer">Try RankIt<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10" /></svg></a>
+                </article>
+                <article class="project">
+                    <img class="shot-subwatch" src="assets/images/work/subwatch.webp"
                         srcset="assets/images/work/subwatch-800.webp 800w, assets/images/work/subwatch.webp 1800w"
-                        sizes="(max-width: 800px) 92vw, 640px" width="1800" height="1125" loading="lazy"
+                        sizes="(max-width: 800px) 112vw, 520px" width="1800" height="1125" loading="lazy"
                         alt="SubWatch sign-in page" />
-                </a>
-                <div class="work-text">
                     <h3>SubWatch</h3>
-                    <p>Subscription tracker with monthly spend by category, a renewal calendar, email reminders and an audit wizard for cancelling what you no longer use.</p>
-                    <p class="work-tech">Next.js, TypeScript, Tailwind CSS, PostgreSQL</p>
-                    <a class="work-link" href="https://subwatch-app.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open SubWatch: SubWatch">Open SubWatch</a>
+                    <p>Subscription tracker with monthly spend by category, a renewal calendar, email reminders and an audit wizard.</p>
+                    <p class="tech">Next.js, TypeScript, Tailwind CSS, PostgreSQL</p>
+                    <a class="link-out" href="https://subwatch-app.vercel.app" target="_blank" rel="noopener noreferrer">Open SubWatch<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10" /></svg></a>
+                </article>
+            </div>
+            <h3 class="repos-title">Code on GitHub</h3>
+            <article class="repo">
+                <div>
+                    <h4>Personal Finance Analyzer</h4>
+                    <p class="tech">Python, Dash, scikit-learn, SQLite</p>
                 </div>
+                <p>Turns bank statement CSVs into a dashboard, tracks budgets and warns you before expensive festival months. Data stays in a local file.</p>
+                <a class="link-out" href="https://github.com/suroy92/personal-finance-analyzer" target="_blank" rel="noopener noreferrer"
+                    aria-label="View code: Personal Finance Analyzer">View code<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10" /></svg></a>
             </article>
-
-            <article class="work work-full">
-                <a class="work-shot" href="https://github.com/suroy92/personal-finance-analyzer" target="_blank" rel="noopener noreferrer" tabindex="-1">
-                    <img src="assets/images/work/finance.webp"
-                        srcset="assets/images/work/finance-800.webp 800w, assets/images/work/finance.webp 1800w"
-                        sizes="(max-width: 1400px) 92vw, 1280px" width="1800" height="1080" loading="lazy"
-                        alt="Finance dashboard with income, expense and savings charts" />
-                </a>
-                <div class="work-text">
-                    <h3>Personal Finance Analyzer</h3>
-                    <p>Turns bank statement CSVs into a dashboard. It sorts transactions by category, tracks budgets and warns you before expensive festival months. Data stays in a local SQLite file.</p>
-                    <p class="work-tech">Python, Dash, scikit-learn, SQLite</p>
-                    <p class="work-note">Shown with sample data.</p>
-                    <a class="work-link" href="https://github.com/suroy92/personal-finance-analyzer" target="_blank" rel="noopener noreferrer" aria-label="View the code: Personal Finance Analyzer">View the code</a>
+            <article class="repo">
+                <div>
+                    <h4>Password Manager</h4>
+                    <p class="tech">Python, PySide6, SQLite</p>
                 </div>
+                <p>Desktop vault encrypted with a master password (Argon2id and Fernet). Copied passwords clear from the clipboard automatically.</p>
+                <a class="link-out" href="https://github.com/suroy92/password-manager" target="_blank" rel="noopener noreferrer"
+                    aria-label="View code: Password Manager">View code<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10" /></svg></a>
             </article>
-
-            <article class="work work-close">
-                <a class="work-shot" href="https://github.com/suroy92/password-manager" target="_blank" rel="noopener noreferrer" tabindex="-1">
-                    <img src="assets/images/work/password-manager.webp"
-                        srcset="assets/images/work/password-manager-800.webp 800w, assets/images/work/password-manager.webp 1500w"
-                        sizes="(max-width: 800px) 92vw, 640px" width="1500" height="640" loading="lazy"
-                        alt="Password manager window listing sample accounts" />
-                </a>
-                <div class="work-text">
-                    <h3>Password Manager</h3>
-                    <p>Desktop vault encrypted with a master password (Argon2id and Fernet). Copied passwords clear from the clipboard automatically.</p>
-                    <p class="work-tech">Python, PySide6, SQLite</p>
-                    <p class="work-note">Shown with sample data.</p>
-                    <a class="work-link" href="https://github.com/suroy92/password-manager" target="_blank" rel="noopener noreferrer" aria-label="View the code: Password Manager">View the code</a>
+            <article class="repo">
+                <div>
+                    <h4>Documentation Generator</h4>
+                    <p class="tech">Python, Ollama</p>
                 </div>
-            </article>
-
-            <article class="work work-side">
-                <pre class="work-code" aria-label="How to run it"><code>python -m src.main
-Enter the project path to analyze:
-/path/to/your/project</code></pre>
-                <div class="work-text">
-                    <h3>Automated Documentation Generator</h3>
-                    <p>Reads a Python, JavaScript, TypeScript or Java codebase and writes its README, with architecture diagrams and API docs. It uses a local Ollama model, so the code stays on your machine.</p>
-                    <p class="work-tech">Python, Ollama</p>
-                    <a class="work-link" href="https://github.com/suroy92/automated-documentation-generator" target="_blank" rel="noopener noreferrer" aria-label="View the code: Automated Documentation Generator">View the code</a>
-                </div>
+                <p>Reads a Python, JavaScript, TypeScript or Java codebase and writes its README, diagrams and API docs with a local model.</p>
+                <a class="link-out" href="https://github.com/suroy92/automated-documentation-generator" target="_blank" rel="noopener noreferrer"
+                    aria-label="View code: Documentation Generator">View code<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10" /></svg></a>
             </article>
         </section>
 
-        <!-- About -->
         <section id="about">
-            <h2>About</h2>
-            <p class="about-lead">I've built software since 2017 and led engineering teams since 2021.</p>
-            <div class="about-body">
-                <p>At CBNITS I've led squads of 6 to 10 engineers. For a healthcare platform that handles about a
-                    million records a day, I designed more than 12 microservices and led the team that built them.</p>
-                <p>I also look after how the team works: standards for code review and design proposals, incident
-                    reviews, and mentoring. I've mentored more than 10 engineers so far, and four of them have moved
-                    into senior roles.</p>
+            <div>
+                <h2>How I lead</h2>
+                <p class="about-lead">At CBNITS I've led squads of 6 to 10 engineers.</p>
+                <p>I look after how the team works: standards for code review and design proposals, incident reviews,
+                    and mentoring. I've mentored more than 10 engineers so far, and four of them have moved into senior
+                    roles.</p>
                 <p>Before CBNITS I was a developer at Qlikchain, where I worked with Node.js, Angular and Ethereum smart
-                    contracts. I have an MBA in systems and IT management from Jadavpur University.</p>
+                    contracts.</p>
+            </div>
+            <div>
+                <h3>What I work with</h3>
+                <dl class="skills">
+                    <div>
+                        <dt>Languages</dt>
+                        <dd>TypeScript, JavaScript, Java, Python, SQL</dd>
+                    </div>
+                    <div>
+                        <dt>Front end</dt>
+                        <dd>React, Angular, Next.js, React Native, Flutter</dd>
+                    </div>
+                    <div>
+                        <dt>Back end</dt>
+                        <dd>Node.js, NestJS, Spring Boot, Kafka</dd>
+                    </div>
+                    <div>
+                        <dt>Data</dt>
+                        <dd>PostgreSQL, MySQL, MongoDB, SQLite, Elasticsearch, Apache Spark</dd>
+                    </div>
+                    <div>
+                        <dt>Infrastructure</dt>
+                        <dd>AWS, Azure, Google Cloud, Docker, Kubernetes, Terraform, Jenkins, Git</dd>
+                    </div>
+                </dl>
             </div>
         </section>
+        </div>
 
-        <!-- Skills -->
-        <section id="skills">
-            <h2>Skills</h2>
-            <dl class="skill-list">
-                <div>
-                    <dt>Languages</dt>
-                    <dd>TypeScript, JavaScript, Java, Python, SQL</dd>
-                </div>
-                <div>
-                    <dt>Front end</dt>
-                    <dd>React, Angular, Next.js, React Native, Flutter</dd>
-                </div>
-                <div>
-                    <dt>Back end</dt>
-                    <dd>Node.js, NestJS, Spring Boot, Kafka</dd>
-                </div>
-                <div>
-                    <dt>Data</dt>
-                    <dd>PostgreSQL, MySQL, MongoDB, SQLite, Elasticsearch, Apache Spark</dd>
-                </div>
-                <div>
-                    <dt>Infrastructure</dt>
-                    <dd>AWS, Azure, Google Cloud, Docker, Kubernetes, Terraform, Jenkins, Git</dd>
-                </div>
-            </dl>
-        </section>
-
-        <!-- Career -->
-        <section id="experience">
-            <h2>Career</h2>
-
-            <article class="job">
-                <header>
-                    <h3>CBNITS India</h3>
-                    <p>Tech lead</p>
-                    <p class="job-dates">2019 to present</p>
-                    <p class="job-path">Joined as a developer, became a senior developer, and have been tech lead since late
-                        2020.</p>
-                </header>
-                <div class="job-body">
-                    <p class="job-intro">Design, delivery and team leadership for client products in healthcare, banking and
-                        insurance.</p>
-                    <ul class="job-cases">
-                        <li>
-                            <h4>Hospital management system</h4>
-                            <p>Backend services for patient registration, billing and clinical data, with real-time analytics on top. The platform ran at 99.99% availability, and we released new versions without downtime.</p>
-                            <p class="job-tech">Java, Spring Boot, Camunda, Spark, AWS, Kubernetes</p>
-                        </li>
-                        <li>
-                            <h4>Banking app</h4>
-                            <p>Web and mobile screens for sign-in, account management and transactions, plus work on the backend behind them.</p>
-                            <p class="job-tech">React, React Native, NestJS, Azure, Kubernetes</p>
-                        </li>
-                        <li>
-                            <h4>Insurance portal</h4>
-                            <p>I led the design and the build: Spring Boot services on AWS with an Angular front end.</p>
-                            <p class="job-tech">Spring Boot, Angular, AWS, MySQL</p>
-                        </li>
-                    </ul>
-                    <h4>Results across projects</h4>
-                    <ul class="job-results">
-                        <li>Cut system latency by 40% through refactoring.</li>
-                        <li>Moved a monolith to microservices, so the team could deploy three times as often.</li>
-                        <li>Shortened incident recovery by about 30% with service targets, dashboards and runbooks.</li>
-                        <li>Delivered cloud applications used by more than 100,000 people.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="job">
-                <header>
-                    <h3>Qlikchain</h3>
-                    <p>Software developer</p>
-                    <p class="job-dates">2017 to 2019</p>
-                </header>
-                <div class="job-body">
-                    <p class="job-intro">Full-stack web applications, including blockchain work with Ethereum smart contracts
-                        and decentralized storage.</p>
-                    <ul class="job-results">
-                        <li>Halved application load times with code splitting and lazy loading.</li>
-                        <li>Helped set up the CI/CD pipeline, which took deployments from hours to minutes.</li>
-                    </ul>
-                    <p class="job-tech">Node.js, Angular, React, Spring Boot, MySQL, Jenkins</p>
-                </div>
-            </article>
-        </section>
-
-        <!-- Education -->
-        <section id="education">
-            <h2>Education</h2>
-            <dl class="skill-list">
-                <div>
-                    <dt>2020 to 2023</dt>
-                    <dd>MBA in systems and IT management, Jadavpur University</dd>
-                </div>
-                <div>
-                    <dt>2014 to 2017</dt>
-                    <dd>B.Tech in computer science, Calcutta University</dd>
-                </div>
-            </dl>
-        </section>
-
-        <!-- Contact -->
         <section id="contact">
-            <h2>Contact</h2>
-            <div class="contact-direct">
-                <p>Tell me about your project or the role you're hiring for.</p>
-                <a class="contact-email" href="mailto:supratik1992@gmail.com">supratik1992@gmail.com</a>
+            <div class="wrap">
+                <div>
+                    <h2>Tell me about your project or the role you're hiring for.</h2>
+                    <a class="contact-email" href="mailto:supratik1992@gmail.com">supratik1992@gmail.com</a>
+                </div>
+                <form class="contact-form">
+                    <label for="contactName">Name</label>
+                    <input id="contactName" type="text" name="name" autocomplete="name" required />
+                    <label for="contactEmail">Email</label>
+                    <input id="contactEmail" type="email" name="email" autocomplete="email" required />
+                    <label for="contactMessage">Message</label>
+                    <textarea id="contactMessage" name="message" rows="5" required></textarea>
+                    <button class="btn" type="submit">Send message</button>
+                    <p class="form-status" role="status"></p>
+                </form>
             </div>
-            <form class="contact-form">
-                <label for="contactName">Name</label>
-                <input id="contactName" type="text" name="name" autocomplete="name" required />
-                <label for="contactEmail">Email</label>
-                <input id="contactEmail" type="email" name="email" autocomplete="email" required />
-                <label for="contactMessage">Message</label>
-                <textarea id="contactMessage" name="message" rows="6" required></textarea>
-                <button type="submit">Send message</button>
-                <p class="form-status" role="status"></p>
-            </form>
         </section>
-    </div>
+    </main>
 
     <footer>
-        <div class="footer-content">
-            <div class="footer-brand">
-                <h3 class="footer-logo">Supratik Roy</h3>
-                <p class="footer-tagline">Building the future, one line at a time.</p>
-            </div>
-
-            <div class="footer-social">
-                <a class="icon-btn" href="mailto:supratik1992@gmail.com" aria-label="Email">
-                    <iconify-icon icon="mdi:email-outline"></iconify-icon>
-                </a>
-                <a class="icon-btn" href="https://www.linkedin.com/in/supratikroy/" target="_blank"
-                    rel="noopener noreferrer" aria-label="LinkedIn">
-                    <iconify-icon icon="mdi:linkedin"></iconify-icon>
-                </a>
-                <a class="icon-btn" href="https://github.com/suroy92" target="_blank" rel="noopener noreferrer"
-                    aria-label="GitHub">
-                    <iconify-icon icon="mdi:github"></iconify-icon>
-                </a>
-            </div>
-
-            <p class="footer-copyright">© <span id="footerYear">2026</span> Supratik Roy<br />All rights reserved.</p>
+        <div class="wrap">
+            <span>© <span id="footerYear">2027</span> Supratik Roy, Kolkata</span>
+            <a href="https://www.linkedin.com/in/supratikroy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/suroy92" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="#">Back to top</a>
         </div>
     </footer>
-
-    <!-- Progress Bar -->
-    <div id="scrollbar" aria-hidden="true"></div>
 
     <script src="assets/scripts/script.js"></script>
 </body>
